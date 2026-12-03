@@ -1,0 +1,30 @@
+# ssh-fixed-exit-kit — example config.
+# Copy to config.yaml and fill in your own values.
+# Every value below is an EXAMPLE, not a recommendation.
+
+# The exit IP the far side must see (example: an RFC 5737
+# documentation address, not a real IP). The probe after
+# connect compares the IP the far side saw with this value.
+pinned_ip: 203.0.113.10
+
+# Fixed proxy exit (example host and port). Must be http or
+# https, with NO credentials — a URL carrying user:pass@ is
+# refused outright. Credentials belong in the integrator's
+# own secret store, never in this file.
+proxy_url: http://proxy.example.net:8080
+
+# Fall back to a direct connection after this many consecutive
+# probes miss the pinned IP (example: 3). One bad probe is
+# noise; a run of them means the proxy exit is down.
+fallback_after: 3
+
+# Hosts to pin behind the fixed exit (example hosts only).
+hosts:
+  # Example host A: a remote machine reached through the proxy.
+  - alias: example-remote
+    hostname: remote.example.net
+    port: 2222
+    user: example-user
+  # Example host B: default SSH port, no explicit user.
+  - alias: example-backup
+    hostname: backup.example.net
